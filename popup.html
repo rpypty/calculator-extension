@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Калькулятор</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand">
+          <div class="app-icon" aria-hidden="true">≈</div>
+          <h1>Калькулятор</h1>
+        </div>
+        <div class="status" aria-label="Данные хранятся локально">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Локально</span>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Разделы">
+        <button id="calculator-tab" class="tab is-active" type="button" data-tab="calculator">Калькулятор</button>
+        <button id="history-tab" class="tab" type="button" data-tab="history">История</button>
+      </nav>
+
+      <section class="tab-panel is-active" id="calculator-panel" aria-labelledby="calculator-tab">
+        <div class="field">
+          <label for="rate">Курс</label>
+          <div class="input-wrap">
+            <input id="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="Например 0,1294">
+          </div>
+          <p class="helper">Множитель для расчёта</p>
+        </div>
+
+        <div class="field">
+          <label for="amount">Сумма</label>
+          <div class="input-wrap">
+            <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Например 4600">
+          </div>
+          <p class="helper">Исходная сумма</p>
+        </div>
+
+        <section class="result-card" aria-live="polite">
+          <span class="result-label">Результат</span>
+          <strong id="result">0,00</strong>
+          <span id="formula" class="formula">0,00 при курсе 0 = 0,00</span>
+        </section>
+
+        <button id="save" class="save-button" type="button">Сохранить</button>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="tab-panel" id="history-panel" aria-labelledby="history-tab">
+        <div id="history-list" class="history-list"></div>
+        <div id="empty-history" class="empty-state">
+          <strong>История пока пустая</strong>
+          <span>Сохранённые конвертации появятся здесь</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
